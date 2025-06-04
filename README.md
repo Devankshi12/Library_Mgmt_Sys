@@ -1,4 +1,7 @@
 # Library_Mgmt_Sys
+## 🔗 Live Demo
+Check out the live project: [Library Management System]([https://your-app-name.onrender.com])
+
 📚 Library Management System
 A web-based Library Management System built with Flask, SQLAlchemy, and SQLite. This system allows users to register, borrow and return books, while administrators can manage books and users through a dedicated admin dashboard.
 
@@ -44,7 +47,7 @@ Extras: Flask-CORS for deployment, Werkzeug security
 
 🛠 Setup Instructions
 1. 🔧 Clone the Repo
-git clone https://github.com/your-username/library-management-system.git
+git clone https://github.com/Devankshi12/Library_Mgmt_Sys.git
 cd library-management-system
 
 2. 📦 Create Virtual Environment (optional but recommended)
