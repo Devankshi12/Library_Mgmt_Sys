@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4">Library Analytics Dashboard</h2>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <img src="{{ url_for('static', filename='PBI Dash.png') }}" 
+                         class="img-fluid" 
+                         alt="Library Analytics Dashboard"
+                         style="width: 100%; height: auto;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Dashboard Highlights</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Total Books:</strong> 100
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Unique Books:</strong> 80
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Available Books:</strong> 34
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Checked Out Books:</strong> 27
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Missing Books:</strong> 39
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

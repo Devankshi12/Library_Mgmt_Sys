@@ -1,0 +1,338 @@
+/* Library Management System Theme */
+:root {
+    --primary-color: #2C3E50;
+    --secondary-color: #E74C3C;
+    --accent-color: #F39C12;
+    --text-color: #d5dfe8;
+    --background-color: #36a471;
+    --card-bg: linear-gradient(145deg, #3494e6, #ec6ead);
+    --card-hover-bg: linear-gradient(145deg, #ec6ead, #3494e6);
+    --card-text-color: #ffffff;
+    --nav-bg: #2C3E50;
+    --footer-bg: #6994be;
+    --success-color: #27AE60;
+    --warning-color: #F1C40F;
+    --danger-color: #C0392B;
+    --card-shadow: rgba(50, 50, 93, 0.25) 0px 13px 27px -5px, rgba(0, 0, 0, 0.3) 0px 8px 16px -8px;
+}
+
+/* Header Styles */
+.library-header {
+    background: linear-gradient(to right, #1a2a6c, #b21f1f, #fdbb2d);
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+.library-header .navbar {
+    padding: 0;
+}
+
+.library-header .navbar-brand {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    padding: 0;
+}
+
+.library-header .navbar-brand i {
+    margin-right: 8px;
+}
+
+.library-header .nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    padding: 0.5rem 1rem;
+    transition: all 0.3s ease;
+}
+
+.library-header .nav-link:hover {
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
+
+.library-header .nav-link i {
+    margin-right: 5px;
+}
+
+.library-header .navbar-toggler {
+    border-color: rgba(255,255,255,0.5);
+}
+
+.library-header .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.7%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Base Styles */
+body {
+    font-family: 'Source Sans Pro', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    background-image: linear-gradient(135deg, #60cbe6 0%, #2C3E50 100%);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Card Styles with Animations */
+.card {
+    background: var(--card-bg);
+    color: var(--card-text-color);
+    box-shadow: var(--card-shadow);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    border: none;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--card-hover-bg);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card-body {
+    position: relative;
+    z-index: 1;
+}
+
+.card-title {
+    color: var(--card-text-color);
+    font-weight: bold;
+    animation: slideDown 0.5s ease-out;
+}
+
+.card-text {
+    animation: slideUp 0.5s ease-out;
+}
+
+/* Button Styles */
+.btn {
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(158, 226, 106, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::after {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+}
+
+/* Table Styles */
+.table {
+    background-color: rgba(255, 255, 255, 0.9);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+}
+
+.table thead th {
+    background-color: var(--primary-color);
+    color: white;
+    border-bottom: none;
+    padding: 15px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Hover Effects */
+.card:hover img {
+    transform: scale(1.1);
+    transition: transform 0.5s ease;
+}
+
+.card .btn:hover {
+    animation: pulse 1.5s infinite;
+}
+
+/* Container Spacing */
+.container {
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+/* Form Control Styles */
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    border-color: #80bdff;
+}
+
+/* Alert Styles */
+.alert {
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* Quick Links Styles */
+.quick-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.quick-links h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.quick-links a {
+    color: #FFF;
+    text-decoration: none;
+    padding: 8px 0;
+    display: block;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.quick-links a:hover {
+    color: var(--accent-color);
+    transform: translateX(10px);
+}
+
+.quick-links i {
+    margin-right: 10px;
+    color: var(--accent-color);
+}
+
+/* About Page Styles */
+.feature-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.feature-list li {
+    padding: 8px 0;
+    position: relative;
+    padding-left: 25px;
+}
+
+.feature-list li:before {
+    content: '\F26A'; /* Bootstrap Icons check circle */
+    font-family: "Bootstrap Icons";
+    position: absolute;
+    left: 0;
+    color: var(--success-color);
+}
+
+/* Contact Page Styles */
+.contact-info i {
+    color: var(--primary-color);
+    width: 20px;
+}
+
+.contact-form {
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+.contact-info, .contact-hours {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 8px;
+    height: 100%;
+}
+
+.contact-info h4, .contact-hours h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Status Select Styles */
+.status-select {
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.status-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.25);
+    outline: none;
+}
+
+.status-select option {
+    padding: 8px;
+}
